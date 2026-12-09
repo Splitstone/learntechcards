@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1718" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Офлайн-каталог техкарт и тест по составу блюд">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Техкарты</title>
+</head>
+<body>
+  <header id="top" class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./" id="home-link"><img src="./icons/icon-192.png" alt=""> <span>Техкарты</span></a>
+      <div class="top-actions">
+        <span id="offline-state" class="offline" role="status" hidden></span>
+        <label class="theme-switch">
+          <span class="sr-only">Оформление</span>
+          <select id="theme" aria-label="Оформление">
+            <option value="system">Системная</option>
+            <option value="light">Светлая</option>
+            <option value="dark">Тёмная</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main id="screen" class="screen" tabindex="-1">
+    <div class="inner"><p role="status">Загружаем техкарты…</p></div>
+  </main>
+  <div id="actions" class="sticky-actions" hidden></div>
+  <nav class="tabs" aria-label="Разделы">
+    <button type="button" class="tab" data-tab="catalog" aria-current="page"><span aria-hidden="true">▦</span>Каталог</button>
+    <button type="button" class="tab" data-tab="quiz"><span aria-hidden="true">✓</span>Тест</button>
+  </nav>
+
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+    <header class="viewer-header">
+      <h2 id="viewer-title"></h2>
+      <button type="button" data-zoom="close" class="viewer-button" aria-label="Закрыть фото">×</button>
+    </header>
+    <div id="photo-stage" class="photo-stage"><img id="viewer-image" alt="" draggable="false"></div>
+    <div class="viewer-actions">
+      <button type="button" data-zoom="out" class="viewer-button" aria-label="Уменьшить фото">−</button>
+      <button type="button" data-zoom="reset" class="viewer-button viewer-reset">Фото целиком</button>
+      <button type="button" data-zoom="in" class="viewer-button" aria-label="Увеличить фото">+</button>
+    </div>
+  </dialog>
+  <noscript><p class="inner">Для каталога и теста нужно включить JavaScript.</p></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
